@@ -19,7 +19,8 @@
     "pack:sdk": "node scripts/pack-engine-sdk.mjs",
     "dev:lab": "vite examples/asset-lab --host 127.0.0.1",
     "build:lab": "tsc --noEmit -p examples/asset-lab/tsconfig.json && vite build examples/asset-lab --base ./ --outDir ../../artifacts/asset-lab --emptyOutDir",
-    "test:lab": "node scripts/asset-lab-smoke.mjs"
+    "test:lab": "node scripts/asset-lab-smoke.mjs",
+    "preview:lab": "vite preview examples/asset-lab --outDir ../../artifacts/asset-lab --host 127.0.0.1"
   },
   "devDependencies": {
     "@types/three": "^0.181.0",
