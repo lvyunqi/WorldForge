@@ -29,6 +29,13 @@ jobs:
           npm ci
           npm test
           npm run build:lab
+          npm run preview:lab -- --port 48179 > /tmp/worldforge-asset-lab.log 2>&1 &
+          lab_pid=$!
+          trap 'kill "$lab_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            curl --fail --silent http://127.0.0.1:48179/ >/dev/null && break
+            sleep 1
+          done
           npm run test:lab
           npm run build:example
           npm run pack:sdk
