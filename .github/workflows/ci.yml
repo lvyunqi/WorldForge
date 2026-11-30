@@ -29,6 +29,7 @@ jobs:
           npm ci
           npm test
           npm run build:lab
+          npm run test:lab
           npm run build:example
           npm run pack:sdk
       - name: Test installable packages
