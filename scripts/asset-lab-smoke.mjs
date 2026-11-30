@@ -7,7 +7,7 @@ try {
   const errors = [];
   page.on("pageerror", err => errors.push(err.message));
   page.on("console", msg => { if (msg.type() === "error") errors.push(msg.text()); });
-  await page.goto(new URL("?asset=lantern", process.env.ASSET_LAB_URL ?? "http://127.0.0.1:48179"));
+  await page.goto(new URL("?asset=lantern", process.env.ASSET_LAB_URL ?? "http://127.0.0.1:48179").href);
   await page.waitForFunction(() => window.assetLab);
   const result = await page.evaluate(() => {
     const api = window.assetLab;
