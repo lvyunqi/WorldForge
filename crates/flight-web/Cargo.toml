@@ -1,0 +1,13 @@
+
+[package]
+name = "engine-flight-web"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+repository = "https://github.com/lvyunqi/WorldForge"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+engine-core = { path = "../engine-core" }

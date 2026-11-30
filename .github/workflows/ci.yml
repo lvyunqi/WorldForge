@@ -1,0 +1,65 @@
+name: WorldForge CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - name: Verify Rust
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+          cargo build -p engine-flight-web --release --locked --target wasm32-unknown-unknown
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Test SDK and build example
+        run: |
+          npm ci
+          npm test
+          npm run build:lab
+          npm run build:example
+          npm run pack:sdk
+      - name: Test installable packages
+        run: |
+          root="$PWD"
+          scratch=$(mktemp -d)
+          cd "$scratch"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund "$root"/artifacts/engine-sdk/*.tgz three@0.181.2
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          import { FlightRuntime, createFlightPose } from '@worldforge/web';
+          import { TerrainSurface } from '@worldforge/web/three';
+          import { GaussianBatch } from '@worldforge/render-gaussian';
+          const module = await WebAssembly.compile(await readFile(new URL(import.meta.resolve('@worldforge/web/flight.wasm'))));
+          const sim = await FlightRuntime.create(module, { cells: 8, spacing: 10, origin: [-40, -40], base: 0, scale: 1, heights: new Uint16Array(81) });
+          const pose = sim.reset(0, 8, 0, 0, createFlightPose());
+          assert.equal(sim.step({}, pose).mode, 'flight');
+          assert.equal(typeof TerrainSurface, 'function');
+          assert.equal(typeof GaussianBatch, 'function');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worldforge-sdk
+          path: artifacts/engine-sdk/*.tgz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asset-lab
+          path: artifacts/asset-lab/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platformer
+          path: artifacts/platformer/

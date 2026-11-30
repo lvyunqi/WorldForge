@@ -1,0 +1,31 @@
+{
+  "name": "worldforge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm test --workspace @worldforge/web",
+    "dev:example": "vite examples/platformer --host 127.0.0.1",
+    "build:example": "tsc --noEmit -p examples/platformer/tsconfig.json && vite build examples/platformer --base ./ --outDir ../../artifacts/platformer --emptyOutDir",
+    "preview:example": "vite preview examples/platformer --outDir ../../artifacts/platformer --host 127.0.0.1",
+    "test:example": "node scripts/engine-platformer-smoke.mjs",
+    "pack:sdk": "node scripts/pack-engine-sdk.mjs",
+    "dev:lab": "vite examples/asset-lab --host 127.0.0.1",
+    "build:lab": "tsc --noEmit -p examples/asset-lab/tsconfig.json && vite build examples/asset-lab --base ./ --outDir ../../artifacts/asset-lab --emptyOutDir",
+    "test:lab": "node scripts/asset-lab-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.181.0",
+    "playwright-core": "^1.56.1",
+    "three": "^0.181.2",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}

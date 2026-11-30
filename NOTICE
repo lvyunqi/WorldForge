@@ -1,0 +1,8 @@
+WorldForge
+WorldForge is distributed under the GNU Affero General Public License, version 3.
+The simulation, Web SDK, Gaussian renderer and platformer were extracted from
+Douluo Online (lvyunqi), distributed under Apache License 2.0. The extraction
+changes package names, packaging and documentation. The original Apache terms
+are included in licenses/Apache-2.0.txt.
+Portions of the flight and environment implementation carry Jacob Miller's
+MIT notice, reproduced in licenses/Petalwake-MIT.txt.
